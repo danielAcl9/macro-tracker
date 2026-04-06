@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Macros</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+  <title>MAMD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0f0f0f;
@@ -26,7 +26,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Syne', sans-serif;
+      font-family: 'Inter', sans-serif;
       min-height: 100vh;
       padding: 20px 16px 80px;
       max-width: 480px;
@@ -50,7 +50,7 @@
     }
 
     .header-left .date-label {
-      font-family: 'Space Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 11px;
       color: var(--muted);
       margin-top: 4px;
@@ -82,7 +82,7 @@
     .nav-arrows button:hover { background: var(--border); }
 
     .today-btn {
-      font-family: 'Space Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 10px;
       padding: 0 10px !important;
       width: auto !important;
@@ -116,7 +116,7 @@
     }
 
     .macro-label {
-      font-family: 'Space Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 1.5px;
@@ -134,7 +134,7 @@
     .macro-card.full-width .macro-value { font-size: 32px; }
 
     .macro-goal {
-      font-family: 'Space Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 10px;
       color: var(--muted);
       margin-bottom: 10px;
@@ -162,7 +162,7 @@
     .fat .macro-value, .fat .progress-fill { color: var(--fat); background: var(--fat); }
 
     .macro-remaining {
-      font-family: 'Space Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 9px;
       color: var(--muted);
       margin-top: 6px;
@@ -172,7 +172,7 @@
 
     /* FORM */
     .section-title {
-      font-family: 'Space Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 2px;
@@ -194,7 +194,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       color: var(--text);
-      font-family: 'Syne', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 15px;
       padding: 10px 12px;
       margin-bottom: 10px;
@@ -217,7 +217,7 @@
     }
 
     .macro-input-wrap label {
-      font-family: 'Space Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 9px;
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -238,7 +238,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       color: var(--text);
-      font-family: 'Space Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 18px;
       font-weight: 700;
       padding: 26px 12px 8px;
@@ -261,7 +261,7 @@
       border: none;
       border-radius: 8px;
       color: #000;
-      font-family: 'Syne', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 15px;
       font-weight: 800;
       padding: 13px;
@@ -315,7 +315,7 @@
     }
 
     .food-macro-tag {
-      font-family: 'Space Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 10px;
     }
 
@@ -349,7 +349,7 @@
       text-align: center;
       padding: 32px 0;
       color: var(--muted);
-      font-family: 'Space Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 11px;
       line-height: 2;
     }
@@ -359,7 +359,7 @@
 
   <header>
     <div class="header-left">
-      <h1>Macros</h1>
+      <h1>Mini App de Macros de Daniel</h1>
       <div class="date-label" id="dateLabel">—</div>
     </div>
     <div class="nav-arrows">
@@ -386,7 +386,7 @@
       <div class="macro-remaining" id="rem-pro">155g rest.</div>
     </div>
     <div class="macro-card carb">
-      <div class="macro-label">Carbos</div>
+      <div class="macro-label">Carbohidratos</div>
       <div class="macro-value" id="val-carb">0g</div>
       <div class="macro-goal" id="goal-carb">/ 420g</div>
       <div class="progress-bar"><div class="progress-fill" id="bar-carb" style="width:0%"></div></div>
@@ -407,7 +407,7 @@
     <input type="text" id="foodName" class="form-name" placeholder="Nombre del alimento" autocomplete="off" />
     <div class="form-macros">
       <div class="macro-input-wrap cal">
-        <label>kcal</label>
+        <label>Kcal</label>
         <input type="number" id="inCal" placeholder="0" min="0" />
       </div>
       <div class="macro-input-wrap pro">
@@ -427,7 +427,7 @@
   </div>
 
   <!-- LISTA DEL DÍA -->
-  <div class="section-title" id="listTitle">Lo de hoy</div>
+  <div class="section-title" id="listTitle">Día de hoy</div>
   <div class="food-list" id="foodList"></div>
 
   <script>
@@ -440,22 +440,28 @@
 
     // ─── HELPERS ──────────────────────────────────────────────────
     function todayStr() {
-      return new Date().toISOString().slice(0, 10);
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
 
     function formatDateLabel(dateStr) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const date = new Date(y, m - 1, d);
+      // T12:00:00 → mediodía local, nunca hay desfase de zona horaria
+      const date = new Date(dateStr + 'T12:00:00');
       const days = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
       const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-      return `${days[date.getDay()]} ${d} ${months[m - 1]} ${y}`;
+      return `${days[date.getDay()]} ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
     }
 
-    function shiftDate(dateStr, days) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const date = new Date(y, m - 1, d);
-      date.setDate(date.getDate() + days);
-      return date.toISOString().slice(0, 10);
+    function shiftDate(dateStr, delta) {
+      const date = new Date(dateStr + 'T12:00:00');
+      date.setDate(date.getDate() + delta);
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
 
     // ─── STORAGE ──────────────────────────────────────────────────
@@ -579,15 +585,16 @@
       document.getElementById(`bar-${key}`).style.width = pct + '%';
 
       const remEl = document.getElementById(`rem-${key}`);
+      const pctDisplay = Math.round((value / goal) * 100);
       if (over) {
         const overage = Math.abs(Math.round(remaining));
         const label = key === 'cal' ? `${overage.toLocaleString()} kcal de más` : `${overage}g de más`;
-        remEl.textContent = label;
+        remEl.textContent = `${label} · ${pctDisplay}%`;
         remEl.classList.add('over');
       } else {
         const r = Math.round(remaining);
         const label = key === 'cal' ? `${r.toLocaleString()} restantes` : `${r}${unit} rest.`;
-        remEl.textContent = label;
+        remEl.textContent = `${label} · ${pctDisplay}%`;
         remEl.classList.remove('over');
       }
     }
