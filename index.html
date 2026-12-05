@@ -2,295 +2,278 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4efe9" />
   <title>MAMD</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f0f0f;
-      --surface: #1a1a1a;
-      --surface2: #242424;
-      --border: #2e2e2e;
-      --text: #f0f0f0;
-      --muted: #666;
-      --cal: #f97316;
-      --pro: #3b82f6;
-      --carb: #a855f7;
-      --fat: #22c55e;
-      --danger: #ef4444;
-      --radius: 12px;
+      /* Paleta: crema #e8d8c9 · azul pizarra #4b607f · naranja #f3701e — modo claro */
+      --bg: #f4efe9;
+      --surface: #ffffff;
+      --surface2: #efe8e0;
+      --border: #e7ded4;
+      --cream: #e8d8c9;
+      --ink: #161616;
+      --text: #161616;
+      --muted: #7a7068;
+      --blue: #4b607f;
+      --orange: #f3701e;
+      --pro: #2b2825;
+      --carb: #4b607f;
+      --fat: #a8784a;
+      --danger: #d63a28;
+      --radius: 22px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Noto Sans', sans-serif;
       min-height: 100vh;
-      padding: 20px 16px 80px;
+      padding: 20px 16px calc(120px + env(safe-area-inset-bottom));
       max-width: 480px;
       margin: 0 auto;
     }
 
-    /* HEADER */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 24px;
-      padding-top: 8px;
-    }
+    button { font-family: inherit; cursor: pointer; }
 
-    .header-left h1 {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      line-height: 1;
-    }
-
-    .header-left .date-label {
-      font-family: 'Inter', sans-serif;
+    .label {
       font-size: 11px;
-      color: var(--muted);
-      margin-top: 4px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.4px;
     }
 
-    .nav-arrows {
+    /* ── HEADER ─────────────────────────────── */
+    header { padding-top: 8px; margin-bottom: 18px; }
+
+    .date-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--blue);
+    }
+
+    header h1 {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      line-height: 1.12;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    /* ── TIRA DE DÍAS ───────────────────────── */
+    .week-strip {
+      position: relative;
       display: flex;
-      gap: 4px;
+      gap: 8px;
+      overflow-x: auto;
+      margin: 0 -16px 18px;
+      padding: 2px 16px 6px;
+      scrollbar-width: none;
+    }
+    .week-strip::-webkit-scrollbar { display: none; }
+
+    .day {
+      flex: 0 0 auto;
+      width: 52px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      gap: 6px;
     }
 
-    .nav-arrows button {
-      background: var(--surface2);
+    .day .dow { font-size: 12px; font-weight: 700; }
+
+    .day .dnum {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 14px;
-      cursor: pointer;
+      font-size: 18px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s;
+      transition: background 0.15s, color 0.15s;
     }
 
-    .nav-arrows button:hover { background: var(--border); }
+    .day.selected .dow { color: var(--ink); }
+    .day.selected .dnum { background: var(--ink); color: var(--cream); border-color: var(--ink); font-weight: 900; }
+    .day.future { opacity: 0.4; }
 
-    .today-btn {
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      padding: 0 10px !important;
-      width: auto !important;
-      color: var(--muted) !important;
+    .day::after {
+      content: '';
+      width: 18px;
+      height: 3px;
+      border-radius: 2px;
+      background: transparent;
+    }
+    .day.today::after { background: var(--orange); }
+
+    /* ── TARJETA DE CALORÍAS ────────────────── */
+    .cal-card {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 20px 20px 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
     }
 
-    .today-btn.active {
-      color: var(--cal) !important;
-      border-color: var(--cal) !important;
+    .cal-card .label { color: #6e6154; }
+
+    .cal-value {
+      font-size: 52px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      margin: 2px 0;
     }
 
-    /* MACRO CARDS */
-    .macros-grid {
+    .cal-sub { font-size: 13px; font-weight: 500; color: #6e6154; }
+
+    .ring { position: relative; width: 116px; height: 116px; flex-shrink: 0; }
+    .ring svg { width: 100%; height: 100%; display: block; }
+    .ring circle { fill: none; stroke-width: 12; stroke-linecap: round; }
+    .ring-track { stroke: #d3bfab; }
+    .ring-fill { stroke: var(--orange); transition: stroke-dasharray 0.5s ease; }
+    .cal-card.over .ring-fill { stroke: #c8321e; }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 4px;
+    }
+    .ring-num { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; line-height: 1; }
+    .ring-lbl { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #6e6154; margin-top: 3px; }
+    .cal-card.over .ring-num, .cal-card.over .ring-lbl { color: #c8321e; }
+
+    /* ── TARJETAS PROT / CARBOS / GRASA ─────── */
+    .macros-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 10px;
     }
 
     .macro-card {
       background: var(--surface);
+      border-radius: 18px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      position: relative;
-      overflow: hidden;
+      padding: 14px 12px 12px;
+      min-width: 0;
     }
 
-    .macro-card.full-width {
-      grid-column: 1 / -1;
-    }
+    .macro-card .label { color: var(--muted); font-size: 10px; letter-spacing: 1px; }
 
-    .macro-label {
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .macro-value {
-      font-size: 26px;
-      font-weight: 800;
-      line-height: 1;
-      margin-bottom: 2px;
-    }
-
-    .macro-card.full-width .macro-value { font-size: 32px; }
-
-    .macro-goal {
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .progress-bar {
-      height: 4px;
-      background: var(--border);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 2px;
-      transition: width 0.4s ease;
-      max-width: 100%;
-    }
-
-    .macro-card.full-width .progress-bar { height: 6px; }
-
-    .cal .macro-value, .cal .progress-fill { color: var(--cal); background: var(--cal); }
-    .pro .macro-value, .pro .progress-fill { color: var(--pro); background: var(--pro); }
-    .carb .macro-value, .carb .progress-fill { color: var(--carb); background: var(--carb); }
-    .fat .macro-value, .fat .progress-fill { color: var(--fat); background: var(--fat); }
-
-    .macro-remaining {
-      font-family: 'Inter', sans-serif;
-      font-size: 9px;
-      color: var(--muted);
+    .mc-value {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1.1;
       margin-top: 6px;
     }
+    .mc-value small { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 1px; }
 
-    .over { color: var(--danger) !important; }
+    .mc-goal { font-size: 11px; font-weight: 500; color: var(--muted); margin-bottom: 10px; }
 
-    /* FORM */
-    .section-title {
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
+    .bar { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0; border-radius: 3px; transition: width 0.4s ease; }
 
-    .form-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 20px;
-    }
+    .pro .bar-fill { background: var(--pro); }
+    .carb .bar-fill { background: var(--carb); }
+    .fat .bar-fill { background: var(--fat); }
 
-    .form-name {
-      width: 100%;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      outline: none;
-      transition: border-color 0.15s;
-    }
-
-    .form-name:focus { border-color: var(--cal); }
-    .form-name::placeholder { color: var(--muted); }
-
-    .form-macros {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .macro-input-wrap {
-      position: relative;
-    }
-
-    .macro-input-wrap label {
-      font-family: 'Inter', sans-serif;
-      font-size: 9px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      position: absolute;
-      top: 8px;
-      left: 12px;
-      pointer-events: none;
-    }
-
-    .macro-input-wrap.cal label { color: var(--cal); }
-    .macro-input-wrap.pro label { color: var(--pro); }
-    .macro-input-wrap.carb label { color: var(--carb); }
-    .macro-input-wrap.fat label { color: var(--fat); }
-
-    .macro-input-wrap input {
-      width: 100%;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      padding: 26px 12px 8px;
-      outline: none;
-      transition: border-color 0.15s;
-      -moz-appearance: textfield;
-    }
-
-    .macro-input-wrap input::-webkit-outer-spin-button,
-    .macro-input-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; }
-
-    .macro-input-wrap.cal input:focus { border-color: var(--cal); }
-    .macro-input-wrap.pro input:focus { border-color: var(--pro); }
-    .macro-input-wrap.carb input:focus { border-color: var(--carb); }
-    .macro-input-wrap.fat input:focus { border-color: var(--fat); }
-
-    .btn-add {
-      width: 100%;
-      background: var(--cal);
-      border: none;
-      border-radius: 8px;
-      color: #000;
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      font-weight: 800;
-      padding: 13px;
-      cursor: pointer;
-      letter-spacing: 0.3px;
-      transition: opacity 0.15s, transform 0.1s;
-      active: transform 0.05s;
-    }
-
-    .btn-add:active { transform: scale(0.98); opacity: 0.9; }
-
-    /* FOOD LIST */
-    .food-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .food-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
+    .mc-rem {
       display: flex;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0 4px;
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .mc-rem .pct { font-weight: 700; color: var(--text); }
+    .over-text { color: var(--danger) !important; }
+
+    /* ── AGUA ───────────────────────────────── */
+    .water-card {
+      background: var(--blue);
+      color: var(--cream);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 26px;
+    }
+
+    .water-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .water-card .label { color: #c5d2e6; }
+    .water-value { font-size: 32px; font-weight: 900; letter-spacing: -1px; line-height: 1.1; margin-top: 2px; }
+    .water-goal { font-size: 12px; font-weight: 500; color: #c5d2e6; }
+
+    .water-actions { display: flex; gap: 8px; }
+
+    .water-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: none;
+      background: rgba(22, 22, 22, 0.28);
+      color: var(--cream);
+      font-size: 24px;
+      font-weight: 600;
+      display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      transition: transform 0.1s;
+    }
+    .water-btn.add { background: var(--cream); color: var(--ink); }
+    .water-btn:active { transform: scale(0.93); }
+
+    .water-glasses { display: flex; gap: 4px; margin: 14px 0 8px; }
+    .water-glass { flex: 1; height: 8px; border-radius: 3px; background: rgba(22, 22, 22, 0.3); transition: background 0.2s; }
+    .water-glass.filled { background: var(--cream); }
+
+    .water-rem { font-size: 12px; font-weight: 500; color: #c5d2e6; }
+
+    /* ── LISTA DE ALIMENTOS ─────────────────── */
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .food-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 16px; }
+
+    .food-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
       animation: slideIn 0.2s ease;
     }
+    .food-item:last-child { border-bottom: none; }
 
     @keyframes slideIn {
       from { opacity: 0; transform: translateY(-6px); }
@@ -300,143 +283,300 @@
     .food-info { flex: 1; min-width: 0; }
 
     .food-name {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
-    .food-macros {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      background: var(--surface2);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
-    .food-macro-tag {
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-    }
-
-    .food-macro-tag.cal { color: var(--cal); }
-    .food-macro-tag.pro { color: var(--pro); }
-    .food-macro-tag.carb { color: var(--carb); }
-    .food-macro-tag.fat { color: var(--fat); }
+    .food-cal { text-align: right; flex-shrink: 0; }
+    .food-cal b { display: block; font-size: 19px; font-weight: 900; line-height: 1.1; color: var(--orange); }
+    .food-cal small { font-size: 10px; font-weight: 600; color: var(--muted); }
 
     .btn-delete {
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      background: none;
+      border: none;
       color: var(--muted);
-      width: 30px;
-      height: 30px;
-      cursor: pointer;
-      font-size: 14px;
+      width: 32px;
+      height: 32px;
+      font-size: 20px;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: border-color 0.15s, color 0.15s;
+      border-radius: 50%;
     }
-
-    .btn-delete:hover {
-      border-color: var(--danger);
-      color: var(--danger);
-    }
+    .btn-delete:active { color: var(--danger); background: var(--surface2); }
 
     .empty-state {
       text-align: center;
-      padding: 32px 0;
+      padding: 30px 0;
       color: var(--muted);
-      font-family: 'Inter', sans-serif;
-      font-size: 11px;
-      line-height: 2;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.8;
     }
+
+    /* ── BOTÓN FLOTANTE + HOJA ──────────────── */
+    .fab {
+      position: fixed;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      right: max(20px, calc((100vw - 480px) / 2 + 20px));
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: none;
+      background: var(--orange);
+      color: var(--ink);
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(243, 112, 30, 0.38);
+      transition: transform 0.1s;
+      z-index: 10;
+    }
+    .fab:active { transform: scale(0.94); }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 22, 22, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 20;
+    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+
+    .sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 28px 28px 0 0;
+      padding: 12px 16px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 30px rgba(22, 22, 22, 0.12);
+      transform: translateY(105%);
+      transition: transform 0.25s ease;
+      z-index: 30;
+    }
+    .sheet.open { transform: translateY(0); }
+
+    .sheet-handle { width: 40px; height: 4px; border-radius: 2px; background: var(--border); margin: 0 auto 14px; }
+    .sheet .section-title { margin-bottom: 14px; }
+
+    .form-name {
+      width: 100%;
+      background: var(--surface2);
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px;
+      margin-bottom: 10px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .form-name:focus { border-color: var(--ink); }
+    .form-name::placeholder { color: var(--muted); font-weight: 500; }
+
+    .form-macros { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+
+    .macro-input-wrap { position: relative; }
+
+    .macro-input-wrap label {
+      position: absolute;
+      top: 9px;
+      left: 14px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      pointer-events: none;
+    }
+    .macro-input-wrap.cal label { color: var(--orange); }
+    .macro-input-wrap.pro label { color: var(--pro); }
+    .macro-input-wrap.carb label { color: var(--carb); }
+    .macro-input-wrap.fat label { color: var(--fat); }
+
+    .macro-input-wrap input {
+      width: 100%;
+      background: var(--surface2);
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 22px;
+      font-weight: 800;
+      padding: 28px 14px 9px;
+      outline: none;
+      transition: border-color 0.15s;
+      -moz-appearance: textfield;
+    }
+    .macro-input-wrap input::-webkit-outer-spin-button,
+    .macro-input-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; }
+    .macro-input-wrap input::placeholder { color: #cfc5ba; }
+    .macro-input-wrap.cal input:focus { border-color: var(--orange); }
+    .macro-input-wrap.pro input:focus { border-color: var(--pro); }
+    .macro-input-wrap.carb input:focus { border-color: var(--carb); }
+    .macro-input-wrap.fat input:focus { border-color: var(--fat); }
+
+    .btn-add {
+      width: 100%;
+      background: var(--orange);
+      border: none;
+      border-radius: 14px;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      padding: 15px;
+      transition: transform 0.1s;
+    }
+    .btn-add:active { transform: scale(0.98); }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="header-left">
-      <h1>Mini App de Macros de Daniel</h1>
-      <div class="date-label" id="dateLabel">—</div>
-    </div>
-    <div class="nav-arrows">
-      <button onclick="changeDay(-1)">‹</button>
-      <button class="today-btn" id="todayBtn" onclick="goToToday()">HOY</button>
-      <button onclick="changeDay(1)">›</button>
-    </div>
+    <div class="date-label" id="dateLabel">—</div>
+    <h1>Mini App de Macros de Daniel</h1>
   </header>
 
-  <!-- RESUMEN -->
-  <div class="macros-grid">
-    <div class="macro-card full-width cal">
-      <div class="macro-label">Calorías</div>
-      <div class="macro-value" id="val-cal">0</div>
-      <div class="macro-goal" id="goal-cal">/ 3,500 kcal</div>
-      <div class="progress-bar"><div class="progress-fill" id="bar-cal" style="width:0%"></div></div>
-      <div class="macro-remaining" id="rem-cal">3,500 restantes</div>
+  <!-- TIRA DE DÍAS -->
+  <div class="week-strip" id="weekStrip"></div>
+
+  <!-- CALORÍAS -->
+  <section class="cal-card" id="calCard">
+    <div>
+      <div class="label">Calorías</div>
+      <div class="cal-value" id="val-cal">0</div>
+      <div class="cal-sub" id="goal-cal">de 3,500 kcal · 0%</div>
     </div>
+    <div class="ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-track" id="ring-track" cx="60" cy="60" r="46" transform="rotate(135 60 60)" />
+        <circle class="ring-fill" id="ring-cal" cx="60" cy="60" r="46" transform="rotate(135 60 60)" />
+      </svg>
+      <div class="ring-center">
+        <div class="ring-num" id="rem-cal">3,500</div>
+        <div class="ring-lbl" id="rem-cal-label">restantes</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTEÍNA / CARBOS / GRASA -->
+  <div class="macros-row">
     <div class="macro-card pro">
-      <div class="macro-label">Proteína</div>
-      <div class="macro-value" id="val-pro">0g</div>
-      <div class="macro-goal" id="goal-pro">/ 155g</div>
-      <div class="progress-bar"><div class="progress-fill" id="bar-pro" style="width:0%"></div></div>
-      <div class="macro-remaining" id="rem-pro">155g rest.</div>
+      <div class="label">Proteína</div>
+      <div class="mc-value"><span id="val-pro">0</span><small>g</small></div>
+      <div class="mc-goal" id="goal-pro">/ 157.5g</div>
+      <div class="bar"><div class="bar-fill" id="bar-pro"></div></div>
+      <div class="mc-rem"><span id="rem-pro">158g rest.</span><span class="pct" id="pct-pro">0%</span></div>
     </div>
     <div class="macro-card carb">
-      <div class="macro-label">Carbohidratos</div>
-      <div class="macro-value" id="val-carb">0g</div>
-      <div class="macro-goal" id="goal-carb">/ 420g</div>
-      <div class="progress-bar"><div class="progress-fill" id="bar-carb" style="width:0%"></div></div>
-      <div class="macro-remaining" id="rem-carb">420g rest.</div>
+      <div class="label">Carbos</div>
+      <div class="mc-value"><span id="val-carb">0</span><small>g</small></div>
+      <div class="mc-goal" id="goal-carb">/ 542.5g</div>
+      <div class="bar"><div class="bar-fill" id="bar-carb"></div></div>
+      <div class="mc-rem"><span id="rem-carb">543g rest.</span><span class="pct" id="pct-carb">0%</span></div>
     </div>
     <div class="macro-card fat">
-      <div class="macro-label">Grasa</div>
-      <div class="macro-value" id="val-fat">0g</div>
-      <div class="macro-goal" id="goal-fat">/ 95g</div>
-      <div class="progress-bar"><div class="progress-fill" id="bar-fat" style="width:0%"></div></div>
-      <div class="macro-remaining" id="rem-fat">95g rest.</div>
+      <div class="label">Grasa</div>
+      <div class="mc-value"><span id="val-fat">0</span><small>g</small></div>
+      <div class="mc-goal" id="goal-fat">/ 77.8g</div>
+      <div class="bar"><div class="bar-fill" id="bar-fat"></div></div>
+      <div class="mc-rem"><span id="rem-fat">78g rest.</span><span class="pct" id="pct-fat">0%</span></div>
     </div>
   </div>
 
-  <!-- FORMULARIO -->
-  <div class="section-title">Agregar alimento</div>
-  <div class="form-card">
+  <!-- AGUA -->
+  <section class="water-card">
+    <div class="water-top">
+      <div>
+        <div class="label">Agua</div>
+        <div class="water-value" id="val-water">0 vasos</div>
+        <div class="water-goal" id="goal-water">/ 10 vasos · 250 ml c/u</div>
+      </div>
+      <div class="water-actions">
+        <button class="water-btn" onclick="changeWater(-1)" aria-label="Quitar un vaso">−</button>
+        <button class="water-btn add" onclick="changeWater(1)" aria-label="Agregar un vaso">+</button>
+      </div>
+    </div>
+    <div class="water-glasses" id="waterGlasses"></div>
+    <div class="water-rem" id="rem-water"></div>
+  </section>
+
+  <!-- LISTA DEL DÍA -->
+  <div class="section-title" id="listTitle">Lo de hoy</div>
+  <div class="food-card" id="foodList"></div>
+
+  <!-- BOTÓN FLOTANTE -->
+  <button class="fab" onclick="openSheet()" aria-label="Agregar alimento">+</button>
+
+  <!-- HOJA PARA AGREGAR ALIMENTO -->
+  <div class="overlay" id="overlay" onclick="closeSheet()"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-label="Agregar alimento">
+    <div class="sheet-handle"></div>
+    <div class="section-title">Agregar alimento</div>
     <input type="text" id="foodName" class="form-name" placeholder="Nombre del alimento" autocomplete="off" />
     <div class="form-macros">
       <div class="macro-input-wrap cal">
-        <label>Kcal</label>
-        <input type="number" id="inCal" placeholder="0" min="0" />
+        <label for="inCal">kcal</label>
+        <input type="number" id="inCal" placeholder="0" min="0" inputmode="decimal" />
       </div>
       <div class="macro-input-wrap pro">
-        <label>prot g</label>
-        <input type="number" id="inPro" placeholder="0" min="0" />
+        <label for="inPro">prot g</label>
+        <input type="number" id="inPro" placeholder="0" min="0" inputmode="decimal" />
       </div>
       <div class="macro-input-wrap carb">
-        <label>carb g</label>
-        <input type="number" id="inCarb" placeholder="0" min="0" />
+        <label for="inCarb">carb g</label>
+        <input type="number" id="inCarb" placeholder="0" min="0" inputmode="decimal" />
       </div>
       <div class="macro-input-wrap fat">
-        <label>gras g</label>
-        <input type="number" id="inFat" placeholder="0" min="0" />
+        <label for="inFat">gras g</label>
+        <input type="number" id="inFat" placeholder="0" min="0" inputmode="decimal" />
       </div>
     </div>
-    <button class="btn-add" onclick="addFood()">+ Agregar</button>
+    <button class="btn-add" onclick="addFood()">Agregar</button>
   </div>
-
-  <!-- LISTA DEL DÍA -->
-  <div class="section-title" id="listTitle">Día de hoy</div>
-  <div class="food-list" id="foodList"></div>
 
   <script>
     // ─── CONSTANTES ───────────────────────────────────────────────
-    const GOALS = { cal: 3500, pro: 155, carb: 420, fat: 95 };
+    // Única fuente de verdad: las tarjetas leen los textos de meta desde aquí
+    // Plan nutricional (aumento de masa muscular)
+    const GOALS = { cal: 3500, pro: 157.5, carb: 542.5, fat: 77.8 };
     const STORAGE_KEY = 'macros_v1';
 
+    // Agua: meta del plan = 2.38 L → 10 vasos de 238 ml (10 × 238 = 2,380 ml exactos)
+    const WATER = { glassMl: 238, goalGlasses: 10 };
+    const WATER_KEY = 'macros_water_v2'; // { "2026-12-05": 6, ... } — v2 = reinicio del conteo de agua
+
+    const STRIP_DAYS_BACK = 60; // cuántos días hacia atrás muestra la tira
+
+    // Anillo de calorías (arco de 270°)
+    const RING_C = 2 * Math.PI * 46;
+    const RING_ARC = RING_C * 0.75;
+
     // ─── ESTADO ───────────────────────────────────────────────────
-    let currentDate = todayStr(); // "2026-04-05"
+    let currentDate = todayStr();
+    let sheetOpen = false;
 
     // ─── HELPERS ──────────────────────────────────────────────────
     function todayStr() {
@@ -450,9 +590,9 @@
     function formatDateLabel(dateStr) {
       // T12:00:00 → mediodía local, nunca hay desfase de zona horaria
       const date = new Date(dateStr + 'T12:00:00');
-      const days = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-      const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-      return `${days[date.getDay()]} ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+      const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      const months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+      return `${days[date.getDay()]}, ${date.getDate()} de ${months[date.getMonth()]}`;
     }
 
     function shiftDate(dateStr, delta) {
@@ -463,6 +603,9 @@
       const d = String(date.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
     }
+
+    const fmtInt = v => Math.round(v).toLocaleString('en-US');
+    const fmtGoal = v => Number.isInteger(v) ? v.toLocaleString('en-US') : v.toFixed(1);
 
     // ─── STORAGE ──────────────────────────────────────────────────
     function loadAll() {
@@ -502,6 +645,7 @@
       foods.push(food);
       saveFoods(currentDate, foods);
       clearForm();
+      closeSheet();
       render();
     }
 
@@ -515,17 +659,57 @@
       ['foodName', 'inCal', 'inPro', 'inCarb', 'inFat'].forEach(id => {
         document.getElementById(id).value = '';
       });
-      document.getElementById('foodName').focus();
     }
 
-    function changeDay(delta) {
-      currentDate = shiftDate(currentDate, delta);
-      render();
+    function openSheet() {
+      sheetOpen = true;
+      document.getElementById('overlay').classList.add('open');
+      document.getElementById('sheet').classList.add('open');
+      setTimeout(() => document.getElementById('foodName').focus(), 250);
     }
 
-    function goToToday() {
-      currentDate = todayStr();
+    function closeSheet() {
+      sheetOpen = false;
+      document.getElementById('overlay').classList.remove('open');
+      document.getElementById('sheet').classList.remove('open');
+      if (document.activeElement) document.activeElement.blur();
+    }
+
+    function selectDay(dateStr) {
+      currentDate = dateStr;
       render();
+      updateStrip(true);
+    }
+
+    // ─── TIRA DE DÍAS ─────────────────────────────────────────────
+    function buildStrip() {
+      const today = todayStr();
+      const names = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+      let html = '';
+      for (let i = STRIP_DAYS_BACK; i >= -1; i--) { // termina en mañana (atenuado)
+        const d = shiftDate(today, -i);
+        const dt = new Date(d + 'T12:00:00');
+        const cls = ['day', d === today ? 'today' : '', d > today ? 'future' : ''].join(' ');
+        html += `<button class="${cls}" data-date="${d}" onclick="selectDay('${d}')">` +
+                `<span class="dow">${names[dt.getDay()]}</span><span class="dnum">${dt.getDate()}</span></button>`;
+      }
+      document.getElementById('weekStrip').innerHTML = html;
+    }
+
+    function updateStrip(scroll) {
+      const strip = document.getElementById('weekStrip');
+      let selected = null;
+      strip.querySelectorAll('.day').forEach(el => {
+        const on = el.dataset.date === currentDate;
+        el.classList.toggle('selected', on);
+        if (on) selected = el;
+      });
+      if (scroll && selected) {
+        strip.scrollTo({
+          left: selected.offsetLeft - strip.clientWidth / 2 + selected.offsetWidth / 2,
+          behavior: 'smooth'
+        });
+      }
     }
 
     // ─── RENDER ───────────────────────────────────────────────────
@@ -536,8 +720,7 @@
       // Header
       document.getElementById('dateLabel').textContent = formatDateLabel(currentDate);
       document.getElementById('listTitle').textContent = isToday ? 'Lo de hoy' : 'Ese día';
-      const todayBtn = document.getElementById('todayBtn');
-      todayBtn.classList.toggle('active', isToday);
+      updateStrip(false);
 
       // Totales
       const totals = foods.reduce((acc, f) => ({
@@ -547,16 +730,16 @@
         fat:  acc.fat  + f.fat,
       }), { cal: 0, pro: 0, carb: 0, fat: 0 });
 
-      // Cards
-      updateCard('cal',  totals.cal,  GOALS.cal,  v => `${Math.round(v).toLocaleString()}`,   'kcal');
-      updateCard('pro',  totals.pro,  GOALS.pro,  v => `${Math.round(v)}g`, 'g');
-      updateCard('carb', totals.carb, GOALS.carb, v => `${Math.round(v)}g`, 'g');
-      updateCard('fat',  totals.fat,  GOALS.fat,  v => `${Math.round(v)}g`, 'g');
+      updateCalories(totals.cal);
+      updateMacro('pro',  totals.pro);
+      updateMacro('carb', totals.carb);
+      updateMacro('fat',  totals.fat);
+      renderWater();
 
       // Lista
       const list = document.getElementById('foodList');
       if (foods.length === 0) {
-        list.innerHTML = `<div class="empty-state">Sin registros<br>Agrega tu primera comida</div>`;
+        list.innerHTML = `<div class="empty-state">Sin registros<br>Toca + para agregar tu primera comida</div>`;
         return;
       }
 
@@ -564,52 +747,99 @@
         <div class="food-item">
           <div class="food-info">
             <div class="food-name">${escHtml(f.name)}</div>
-            <div class="food-macros">
-              <span class="food-macro-tag cal">${f.cal} kcal</span>
-              <span class="food-macro-tag pro">${f.pro}g P</span>
-              <span class="food-macro-tag carb">${f.carb}g C</span>
-              <span class="food-macro-tag fat">${f.fat}g G</span>
+            <div class="chips">
+              <span class="chip">P ${f.pro}g</span>
+              <span class="chip">C ${f.carb}g</span>
+              <span class="chip">G ${f.fat}g</span>
             </div>
           </div>
-          <button class="btn-delete" onclick="deleteFood(${f.id})">×</button>
+          <div class="food-cal"><b>${f.cal}</b><small>kcal</small></div>
+          <button class="btn-delete" onclick="deleteFood(${f.id})" aria-label="Borrar">×</button>
         </div>
       `).join('');
     }
 
-    function updateCard(key, value, goal, fmt, unit) {
-      const pct = Math.min((value / goal) * 100, 100);
+    function updateCalories(value) {
+      const goal = GOALS.cal;
+      const ratio = value / goal;
       const remaining = goal - value;
       const over = remaining < 0;
 
-      document.getElementById(`val-${key}`).textContent = fmt(value);
-      document.getElementById(`bar-${key}`).style.width = pct + '%';
+      document.getElementById('val-cal').textContent = fmtInt(value);
+      document.getElementById('goal-cal').textContent = `de ${fmtGoal(goal)} kcal · ${Math.round(ratio * 100)}%`;
+      document.getElementById('rem-cal').textContent = fmtInt(Math.abs(remaining));
+      document.getElementById('rem-cal-label').textContent = over ? 'de más' : 'restantes';
+      document.getElementById('calCard').classList.toggle('over', over);
+
+      // Anillo: arco de 270° que se llena hasta el 100%
+      document.getElementById('ring-track').setAttribute('stroke-dasharray', `${RING_ARC} ${RING_C}`);
+      const fill = document.getElementById('ring-cal');
+      fill.setAttribute('stroke-dasharray', `${RING_ARC * Math.min(ratio, 1)} ${RING_C}`);
+      fill.style.opacity = value > 0 ? 1 : 0; // sin punto residual cuando está en cero
+    }
+
+    function updateMacro(key, value) {
+      const goal = GOALS[key];
+      const ratio = value / goal;
+      const remaining = goal - value;
+      const over = remaining < 0;
+
+      document.getElementById(`val-${key}`).textContent = Math.round(value);
+      document.getElementById(`goal-${key}`).textContent = `/ ${fmtGoal(goal)}g`;
+      document.getElementById(`bar-${key}`).style.width = Math.min(ratio * 100, 100) + '%';
+      document.getElementById(`pct-${key}`).textContent = `${Math.round(ratio * 100)}%`;
 
       const remEl = document.getElementById(`rem-${key}`);
-      const pctDisplay = Math.round((value / goal) * 100);
-      if (over) {
-        const overage = Math.abs(Math.round(remaining));
-        const label = key === 'cal' ? `${overage.toLocaleString()} kcal de más` : `${overage}g de más`;
-        remEl.textContent = `${label} · ${pctDisplay}%`;
-        remEl.classList.add('over');
-      } else {
-        const r = Math.round(remaining);
-        const label = key === 'cal' ? `${r.toLocaleString()} restantes` : `${r}${unit} rest.`;
-        remEl.textContent = `${label} · ${pctDisplay}%`;
-        remEl.classList.remove('over');
-      }
+      remEl.textContent = over ? `${Math.abs(Math.round(remaining))}g de más` : `${Math.round(remaining)}g rest.`;
+      remEl.classList.toggle('over-text', over);
+    }
+
+    // ─── AGUA ─────────────────────────────────────────────────────
+    function loadWater() {
+      try { return JSON.parse(localStorage.getItem(WATER_KEY)) || {}; }
+      catch { return {}; }
+    }
+
+    function getWater(dateStr) {
+      return loadWater()[dateStr] || 0;
+    }
+
+    function changeWater(delta) {
+      const all = loadWater();
+      all[currentDate] = Math.max(0, (all[currentDate] || 0) + delta);
+      localStorage.setItem(WATER_KEY, JSON.stringify(all));
+      renderWater();
+    }
+
+    function renderWater() {
+      const glasses = getWater(currentDate);
+      const goal = WATER.goalGlasses;
+      const liters = (glasses * WATER.glassMl / 1000).toFixed(2).replace(/\.?0+$/, '');
+      const goalLiters = (goal * WATER.glassMl / 1000).toFixed(2).replace(/\.?0+$/, '');
+      const pct = Math.round((glasses / goal) * 100);
+
+      document.getElementById('val-water').textContent = glasses === 1 ? '1 vaso' : `${glasses} vasos`;
+      document.getElementById('goal-water').textContent = `/ ${goal} vasos · ${WATER.glassMl} ml c/u`;
+      document.getElementById('waterGlasses').innerHTML = Array.from({ length: goal }, (_, i) =>
+        `<div class="water-glass${i < glasses ? ' filled' : ''}"></div>`).join('');
+      document.getElementById('rem-water').textContent = `${liters || 0} L de ${goalLiters} L · ${pct}%`;
     }
 
     function escHtml(str) {
       return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
-    // ─── ENTER EN EL FORM ─────────────────────────────────────────
+    // ─── TECLADO ──────────────────────────────────────────────────
     document.addEventListener('keydown', e => {
+      if (!sheetOpen) return;
       if (e.key === 'Enter') addFood();
+      if (e.key === 'Escape') closeSheet();
     });
 
     // ─── INIT ─────────────────────────────────────────────────────
+    buildStrip();
     render();
+    updateStrip(true);
   </script>
 </body>
 </html>
