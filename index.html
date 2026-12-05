@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f4efe9" />
   <title>MAMD</title>
+  <!-- Íconos: el SVG va embebido; los PNG deben estar en la misma carpeta que index.html -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%23161616%22/%3E%3Cg transform=%22rotate%28135 256 256%29%22 fill=%22none%22 stroke-width=%2242%22 stroke-linecap=%22round%22%3E%3Ccircle cx=%22256%22 cy=%22256%22 r=%22150%22 stroke=%22%233a3735%22 stroke-dasharray=%22706.9 942.5%22/%3E%3Ccircle cx=%22256%22 cy=%22256%22 r=%22150%22 stroke=%22%23f3701e%22 stroke-dasharray=%22500 942.5%22/%3E%3C/g%3E%3Cpath d=%22M194 322V196l62 70 62-70v126%22 fill=%22none%22 stroke=%22%23e8d8c9%22 stroke-width=%2238%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -49,29 +53,22 @@
       letter-spacing: 1.4px;
     }
 
-    /* ── HEADER ─────────────────────────────── */
-    header { padding-top: 8px; margin-bottom: 18px; }
+    /* ── HEADER (logo circular) ─────────────── */
+    header { display: flex; justify-content: center; padding-top: 10px; margin-bottom: 20px; }
 
-    .date-label {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--blue);
-    }
-
-    header h1 {
-      font-size: 30px;
-      font-weight: 900;
-      letter-spacing: -0.8px;
-      line-height: 1.12;
-      text-wrap: balance;
-      color: var(--ink);
+    .logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      display: block;
+      box-shadow: 0 6px 18px rgba(22, 22, 22, 0.18);
     }
 
     /* ── TIRA DE DÍAS ───────────────────────── */
     .week-strip {
       position: relative;
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       margin: 0 -16px 18px;
       padding: 2px 16px 6px;
@@ -81,26 +78,26 @@
 
     .day {
       flex: 0 0 auto;
-      width: 52px;
+      width: 42px;
       background: none;
       border: none;
       color: var(--muted);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .day .dow { font-size: 12px; font-weight: 700; }
+    .day .dow { font-size: 11px; font-weight: 700; }
 
     .day .dnum {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 18px;
+      font-size: 15px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -114,7 +111,7 @@
 
     .day::after {
       content: '';
-      width: 18px;
+      width: 14px;
       height: 3px;
       border-radius: 2px;
       background: transparent;
@@ -455,8 +452,14 @@
 <body>
 
   <header>
-    <div class="date-label" id="dateLabel">—</div>
-    <h1>Mini App de Macros de Daniel</h1>
+    <svg class="logo" viewBox="0 0 512 512" role="img" aria-label="MAMD">
+      <circle cx="256" cy="256" r="256" fill="#161616" />
+      <g transform="rotate(135 256 256)" fill="none" stroke-width="42" stroke-linecap="round">
+        <circle cx="256" cy="256" r="150" stroke="#3a3735" stroke-dasharray="706.9 942.5" />
+        <circle cx="256" cy="256" r="150" stroke="#f3701e" stroke-dasharray="500 942.5" />
+      </g>
+      <path d="M194 322V196l62 70 62-70v126" fill="none" stroke="#e8d8c9" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
   </header>
 
   <!-- TIRA DE DÍAS -->
@@ -587,14 +590,6 @@
       return `${y}-${m}-${d}`;
     }
 
-    function formatDateLabel(dateStr) {
-      // T12:00:00 → mediodía local, nunca hay desfase de zona horaria
-      const date = new Date(dateStr + 'T12:00:00');
-      const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-      const months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-      return `${days[date.getDay()]}, ${date.getDate()} de ${months[date.getMonth()]}`;
-    }
-
     function shiftDate(dateStr, delta) {
       const date = new Date(dateStr + 'T12:00:00');
       date.setDate(date.getDate() + delta);
@@ -718,7 +713,6 @@
       const isToday = currentDate === todayStr();
 
       // Header
-      document.getElementById('dateLabel').textContent = formatDateLabel(currentDate);
       document.getElementById('listTitle').textContent = isToday ? 'Lo de hoy' : 'Ese día';
       updateStrip(false);
 
